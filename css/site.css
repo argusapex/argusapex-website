@@ -195,3 +195,7 @@ footer a{color:var(--chrome);text-decoration:none}footer a:hover{color:var(--cya
 
 @media (max-width:900px){.hero .wrap{padding-block:24px 44px}.feed{max-width:420px;width:100%;justify-self:center}.hero .copy{gap:18px}.hero .lede{font-size:16px}}
 @media (max-width:520px){h1{font-size:28px}.feed .meta{font-size:10px;gap:6px}}
+
+.hero h1.label{font:500 12px/1.5 var(--mono);letter-spacing:.18em;text-transform:uppercase;margin:0}
+.tagline{font-family:var(--display);font-weight:400;font-size:clamp(26px,2.6vw,42px);line-height:1.08;text-transform:uppercase;letter-spacing:.02em;margin:0;text-wrap:balance}
+@media (max-width:520px){.tagline{font-size:28px}}
