@@ -55,23 +55,38 @@
     });
   });
 
-  // quote form: opens the visitor's email app addressed to info@
+  // quote form: sends to info@argusapex.ca via FormSubmit; falls back to the visitor's email app
   const form = document.getElementById('quote');
   if (form) {
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const note = document.getElementById('fnote');
+      const btn = form.querySelector('button[type=submit]');
       const name = document.getElementById('f-name');
       const email = document.getElementById('f-email');
       if (!name.value.trim()) { note.className = 'fnote'; note.textContent = 'Add your name so we know who to reply to.'; name.focus(); return; }
       if (!/^\S+@\S+\.\S+$/.test(email.value)) { note.className = 'fnote'; note.textContent = 'Enter an email address like name@company.com.'; email.focus(); return; }
       const v = (id) => (document.getElementById(id) || {}).value || '';
-      const subject = 'Quote request - ' + (v('f-company').trim() || v('f-name').trim());
-      const body = ['Name: ' + v('f-name'), 'Company: ' + v('f-company'), 'Email: ' + v('f-email'), 'Phone: ' + v('f-phone'),
-        'Industry: ' + v('f-industry'), 'Service: ' + v('f-service'), '', 'Site details:', v('f-msg')].join('\n');
-      window.location.href = 'mailto:info@argusapex.ca?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-      note.className = 'fnote ok';
-      note.textContent = 'Your email app is opening with your request. Just press Send. If nothing opens, email info@argusapex.ca.';
+      if (v('f-honey')) return;
+      const subject = 'Website quote request - ' + (v('f-company').trim() || v('f-name').trim());
+      const data = { name: v('f-name'), company: v('f-company'), email: v('f-email'), phone: v('f-phone'),
+        industry: v('f-industry'), service: v('f-service'), message: v('f-msg'),
+        _subject: subject, _replyto: v('f-email'), _template: 'table', _captcha: 'false' };
+      btn.disabled = true; note.className = 'fnote'; note.textContent = 'Sending...';
+      try {
+        const r = await fetch('https://formsubmit.co/ajax/info@argusapex.ca', {
+          method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) });
+        const out = await r.json().catch(() => ({}));
+        if (!r.ok || String(out.success) === 'false') throw new Error('send failed');
+        form.reset();
+        note.className = 'fnote ok';
+        note.textContent = 'Thank you. Your request was sent and we will reply within one business day.';
+      } catch (err) {
+        const body = ['Name: ' + data.name, 'Company: ' + data.company, 'Email: ' + data.email, 'Phone: ' + data.phone,
+          'Industry: ' + data.industry, 'Service: ' + data.service, '', 'Site details:', data.message].join('\n');
+        note.className = 'fnote';
+        note.innerHTML = 'We could not send that automatically. <a href="mailto:info@argusapex.ca?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body) + '">Click here to email it to us</a> or call 1-647-617-7277.';
+      } finally { btn.disabled = false; }
     });
   }
 
