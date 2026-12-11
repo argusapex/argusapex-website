@@ -67,9 +67,10 @@ nav.main a[aria-current=page]{color:var(--cyan);text-shadow:0 0 12px rgba(0,200,
 
 /* hero */
 .hero{background:radial-gradient(70% 90% at 80% 20%,rgba(0,143,240,.22),transparent 65%),linear-gradient(rgba(0,200,255,.03) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,rgba(0,200,255,.03) 1px,transparent 1px) 0 0/56px 56px,var(--void);border-bottom:1px solid var(--line)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;padding-block:clamp(40px,6vw,80px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:44px;align-items:center;padding-block:clamp(40px,6vw,80px)}
 .hero .copy{display:grid;gap:24px;min-width:0}
-.hero h1{font-size:clamp(28px,3vw,46px)}
+@media (min-width:901px){.hero .wrap{max-width:1360px}}
+.hero h1{font-size:clamp(26px,2.6vw,42px)}
 .status{display:flex;flex-wrap:wrap;gap:8px 22px;font:500 12px/1.4 var(--mono);letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
 .status b{color:var(--ink);font-weight:500}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2BE38A;box-shadow:0 0 10px #2BE38A;margin-right:8px;animation:blink 2s infinite}
