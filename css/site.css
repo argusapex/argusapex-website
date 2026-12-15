@@ -36,6 +36,7 @@ p{margin:0}
 .panel{padding:26px;display:grid;gap:12px;align-content:start;transition:border-color .25s,box-shadow .25s}
 .panel:hover{border-color:rgba(0,200,255,.45);box-shadow:0 0 40px -12px rgba(0,143,240,.6)}
 .panel svg.ic{width:38px;height:38px}
+.svc svg.ic{width:44px;height:44px}
 .tag{justify-self:start;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:6px 9px;border:1px solid var(--cyan);color:var(--cyan)}
 .tag.dev{border-color:var(--graphite);color:var(--muted)}
 .list{margin:0;padding:0;list-style:none;display:grid;gap:7px;color:var(--muted);font-size:15px}
