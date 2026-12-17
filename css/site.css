@@ -218,3 +218,24 @@ footer a{color:var(--chrome);text-decoration:none}footer a:hover{color:var(--cya
 @media (max-width:640px){.pair{grid-template-columns:1fr}}
 .finding{display:grid;gap:10px}.fhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .prose h2{font-size:20px;margin:26px 0 8px}.prose h2:first-child{margin-top:0}.prose p{color:var(--muted);line-height:1.7}.prose a{color:var(--cyan)}
+
+/* Follow-up tracking section */
+.track{align-items:center}
+.t-fix{color:var(--cyan)} .t-same{color:var(--chrome)} .t-worse{color:var(--amber)}
+.tracker{padding:20px 22px;display:grid;gap:0}
+.tr-top{display:flex;justify-content:space-between;gap:12px;font:500 11px/1 var(--mono);letter-spacing:.14em;color:var(--cyan);padding-bottom:14px;border-bottom:1px solid var(--line)}
+.tr-row{display:grid;grid-template-columns:1.6fr 1fr 1.1fr;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+.tr-row b{display:block;font-weight:600;font-size:15px;color:var(--ink)}
+.tr-row i{display:block;font-style:normal;font-size:13px;color:var(--muted)}
+.tr-head{font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:12px 0}
+.lvl{font-size:13px;color:var(--muted)} .lvl::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;vertical-align:1px}
+.lvl.hi::before{background:var(--amber)} .lvl.md::before{background:var(--chrome)}
+.chip{display:inline-block;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:7px 10px;border:1px solid;font-style:normal;white-space:nowrap}
+.chip.fix{color:var(--cyan);border-color:rgba(0,200,255,.5);background:rgba(0,200,255,.08)}
+.chip.same{color:var(--chrome);border-color:rgba(197,209,221,.35);background:rgba(197,209,221,.05)}
+.chip.worse{color:var(--amber);border-color:rgba(245,163,75,.55);background:rgba(245,163,75,.1)}
+.tr-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:16px 0 6px}
+.tr-sum div{display:grid;gap:2px}
+.tr-sum b{font:400 26px/1.1 var(--display)} .tr-sum span{font-size:13px;color:var(--muted)}
+.tracker .note{font-size:12px;color:var(--muted);margin:8px 0 0}
+@media (max-width:560px){.tr-row{grid-template-columns:1fr 1fr}.tr-row>span:first-child{grid-column:1/-1}.tr-head>span:first-child{display:none}}
